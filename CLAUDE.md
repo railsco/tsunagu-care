@@ -44,6 +44,9 @@ pnpm --filter web build   # 本番ビルド検証
    `showError` / `confirmDialog` を使う。`alert()` は使わない。
 8. 要介護度のグループ判定・スコア絵文字は `@tsunagu-care/shared` の
    `getCareLevelGroup()` / `getScoreEmoji()` を使う（文字列 `includes` 判定を書かない）。
+9. **mobile の Expo 系パッケージ（expo・expo-*・react-native*・react 等）は個別に上げない**。
+   SDK ごとに組み合わせが決まっており、混在するとビルドや実行時に壊れる。SDK を上げるときは
+   `apps/mobile` で `npx expo install expo@<新SDK> --fix` でまとめて揃える（Dependabot も対象外にしている）。
 
 ## Claude Code のフック（`.claude/`）
 

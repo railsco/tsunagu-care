@@ -8,6 +8,21 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    # Expo SDK が組み合わせを決めているパッケージは、1つずつ上げるとバージョンが混在して壊れる。
+    # SDK を上げるときに apps/mobile で `npx expo install expo@<新SDK> --fix` でまとめて更新する
+    ignore:
+      - dependency-name: "expo"
+      - dependency-name: "expo-*"
+      - dependency-name: "@expo/*"
+      - dependency-name: "react-native"
+      - dependency-name: "react-native-*"
+      - dependency-name: "@react-native-async-storage/async-storage"
+      - dependency-name: "nativewind"
+      # React は SDK ごとに版が決まっている（SDK 58 は 19.3 系）。パッチ更新だけ受け付ける
+      - dependency-name: "react"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]

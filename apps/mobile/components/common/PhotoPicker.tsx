@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { View, Text, Image, Pressable, Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
-import * as FileSystem from 'expo-file-system';
+// SDK 54 から getInfoAsync などの従来APIは /legacy から読み込む
+import * as FileSystem from 'expo-file-system/legacy';
 import { Ionicons } from '@expo/vector-icons';
 
 /** 画像の最大サイズ（1MB） */

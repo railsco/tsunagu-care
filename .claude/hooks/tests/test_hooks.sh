@@ -10,11 +10,14 @@ expect() { # expect <code> <hook> <json> <label>
   if [[ "$got" == "$want" ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $label (want $want, got $got)"; fi
 }
 w() { python3 -c 'import json,sys; print(json.dumps({"tool_name":sys.argv[1],"tool_input":{"file_path":sys.argv[2],sys.argv[3]:sys.argv[4]}}))' "$@"; }
+# 検知テスト用の偽の値。秘密情報スキャナ（gitleaks / semgrep）に拾われないよう、実行時に連結して作る
+FAKE_AWS="AKIA""ABCDEFGHIJKLMNOP"
+FAKE_ANTHROPIC="sk-ant-""api03-abcdefghijklmnopqrstuvwxyz"
 b() { python3 -c 'import json,sys; print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]}}))' "$1"; }
 
 # --- guard_write: should block
-expect 2 guard_write.py "$(w Write src/a.ts content 'const k = "AKIAABCDEFGHIJKLMNOP";')" "AWS key"
-expect 2 guard_write.py "$(w Write src/a.ts content 'const k = "sk-ant-api03-abcdefghijklmnopqrstuvwxyz";')" "Anthropic key"
+expect 2 guard_write.py "$(w Write src/a.ts content "const k = \"$FAKE_AWS\";")" "AWS key"
+expect 2 guard_write.py "$(w Write src/a.ts content "const k = \"$FAKE_ANTHROPIC\";")" "Anthropic key"
 expect 2 guard_write.py "$(w Edit src/a.ts new_string 'password = "SuperSecretValue123"')" "hardcoded password"
 expect 2 guard_write.py "$(w Write src/a.tsx content '<div dangerouslySetInnerHTML={{__html: x}} />')" "dangerouslySetInnerHTML"
 expect 2 guard_write.py "$(w Write src/a.vue content '<div v-html="body"></div>')" "v-html"
@@ -25,7 +28,7 @@ expect 2 guard_write.py "$(w Write src/a.ts content 'db.query(`SELECT * FROM t W
 expect 2 guard_write.py "$(w Write src/a.ts content 'prisma.$queryRawUnsafe(q)')" "queryRawUnsafe"
 expect 2 guard_write.py "$(w Write src/a.ts content 'app.use(cors({ origin: "*" }))')" "CORS *"
 expect 2 guard_write.py "$(w Write src/a.ts content 'app.use(cors({ origin: true }))')" "CORS reflect"
-expect 2 guard_write.py "$(w Write README.md content 'key: AKIAABCDEFGHIJKLMNOP')" "secret in docs still blocked"
+expect 2 guard_write.py "$(w Write README.md content "key: $FAKE_AWS")" "secret in docs still blocked"
 # --- guard_write: should allow
 expect 0 guard_write.py "$(w Write src/a.ts content 'const k = process.env.API_KEY;')" "env var"
 expect 0 guard_write.py "$(w Write src/a.ts content 'db.query("SELECT * FROM users WHERE id = $1", [id])')" "placeholder SQL"

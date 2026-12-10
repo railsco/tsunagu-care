@@ -1,0 +1,5 @@
+# Semgrep の検査対象から外すファイル
+:include .gitignore
+
+# ローカル開発用のデモデータ（パスワード password123 の bcrypt ハッシュを含む）
+packages/supabase/seed.sql

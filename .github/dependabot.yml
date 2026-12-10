@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # 公開直後のバージョンは乗っ取り・不具合のリスクがあるため、7日待ってから更新する
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
@@ -12,3 +15,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # 公開直後のバージョンは乗っ取り・不具合のリスクがあるため、7日待ってから更新する
+    cooldown:
+      default-days: 7

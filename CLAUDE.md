@@ -45,6 +45,12 @@ pnpm --filter web build   # 本番ビルド検証
 8. 要介護度のグループ判定・スコア絵文字は `@tsunagu-care/shared` の
    `getCareLevelGroup()` / `getScoreEmoji()` を使う（文字列 `includes` 判定を書かない）。
 
+## Claude Code のフック（`.claude/`）
+
+秘密情報の直書き・`.env` の読み取り・`dangerouslySetInnerHTML` 等・SQL の文字列連結・CORS `*`・
+テスト削除・`--no-verify`・force push はフックとパーミッションで止まる。止められたら迂回せず、表示された理由に従って直す。
+再開・コンテキスト圧縮の直後は、手元の `STATE.md` が自動で読み込まれる。
+
 ## Git運用
 
 - mainに直接コミットしない。feature branchを切る。コミットメッセージは日本語で内容が分かるように

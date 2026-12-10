@@ -20,9 +20,6 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "dependencies": {
-    "react-native-worklets-core": "^1.6.2"
-  },
   "pnpm": {
     "overrides": {
       "@types/react": "~19.0.0",

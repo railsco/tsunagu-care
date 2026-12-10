@@ -58,3 +58,7 @@ web-build/
 .env.*
 !.env.example
 .claude/settings.local.json
+
+# このリポジトリは pnpm を使う。npm / yarn のロックファイルを作らない
+package-lock.json
+yarn.lock

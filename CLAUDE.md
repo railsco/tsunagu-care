@@ -9,7 +9,7 @@
 pnpmモノレポ（Node 18+ / pnpm 9+）:
 
 - `apps/web` — ケアマネ向け Next.js 16（App Router, React 19, Tailwind 4, Zustand, Radix UI, Recharts, sonner）
-- `apps/mobile` — 家族向け Expo SDK 54（Expo Router, NativeWind, Zustand）
+- `apps/mobile` — 家族向け Expo SDK 58（React Native 0.88 / React 19.3、Expo Router, NativeWind, Zustand）
 - `packages/shared` — 型定義・定数・ユーティリティ（`@tsunagu-care/shared`）
 - `packages/supabase` — マイグレーション（00001〜00004）・seed・RLS
 - DBはホスト版Supabase。**この開発機には supabase CLI / Docker がない**（DB操作はリモートかSQLエディタで行う）

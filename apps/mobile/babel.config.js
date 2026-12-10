@@ -5,6 +5,6 @@ module.exports = function (api) {
       ['babel-preset-expo', { jsxImportSource: 'nativewind' }],
       'nativewind/babel',
     ],
-    plugins: ['react-native-reanimated/plugin'],
+    // react-native-worklets のプラグインは babel-preset-expo (SDK 58) が自動で追加する
   };
 };

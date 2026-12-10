@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, type ComponentRef } from 'react';
 import {
   View,
   Text,
@@ -21,7 +21,7 @@ export default function LoginScreen() {
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
-  const passwordInputRef = useRef<TextInput>(null);
+  const passwordInputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   const showError = (message: string) => {

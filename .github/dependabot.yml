@@ -18,7 +18,7 @@ updates:
       - dependency-name: "react-native-*"
       - dependency-name: "@react-native-async-storage/async-storage"
       - dependency-name: "nativewind"
-      # React は SDK ごとに版が決まっている（SDK 54 は 19.1 系）。パッチ更新だけ受け付ける
+      # React は SDK ごとに版が決まっている（SDK 58 は 19.3 系）。パッチ更新だけ受け付ける
       - dependency-name: "react"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
       - dependency-name: "react-dom"

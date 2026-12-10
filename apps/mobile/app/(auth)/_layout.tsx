@@ -1,12 +1,17 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
+// タブのアイコン色。tabBarIcon の color 引数は RN 0.88 で number を含む型になり
+// @expo/vector-icons の color 型と合わないため、同じ定数から決める
+const TAB_ACTIVE_COLOR = '#0d9488';
+const TAB_INACTIVE_COLOR = '#6b7280';
+
 export default function AuthLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#0d9488',
-        tabBarInactiveTintColor: '#6b7280',
+        tabBarActiveTintColor: TAB_ACTIVE_COLOR,
+        tabBarInactiveTintColor: TAB_INACTIVE_COLOR,
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '600',
@@ -37,11 +42,11 @@ export default function AuthLayout() {
         options={{
           title: 'ホーム',
           headerTitle: 'つなぐケア',
-          tabBarIcon: ({ focused, color }) => (
+          tabBarIcon: ({ focused }) => (
             <Ionicons
               name={focused ? 'home' : 'home-outline'}
               size={28}
-              color={color}
+              color={focused ? TAB_ACTIVE_COLOR : TAB_INACTIVE_COLOR}
             />
           ),
           tabBarAccessibilityLabel: 'ホーム画面',
@@ -52,11 +57,11 @@ export default function AuthLayout() {
         options={{
           title: '日記',
           headerTitle: '今日の日記',
-          tabBarIcon: ({ focused, color }) => (
+          tabBarIcon: ({ focused }) => (
             <Ionicons
               name={focused ? 'create' : 'create-outline'}
               size={28}
-              color={color}
+              color={focused ? TAB_ACTIVE_COLOR : TAB_INACTIVE_COLOR}
             />
           ),
           tabBarAccessibilityLabel: '日記入力画面',
@@ -74,11 +79,11 @@ export default function AuthLayout() {
         options={{
           title: 'ほんね',
           headerTitle: 'ほんね投函',
-          tabBarIcon: ({ focused, color }) => (
+          tabBarIcon: ({ focused }) => (
             <Ionicons
               name={focused ? 'chatbubble-ellipses' : 'chatbubble-ellipses-outline'}
               size={28}
-              color={color}
+              color={focused ? TAB_ACTIVE_COLOR : TAB_INACTIVE_COLOR}
             />
           ),
           tabBarAccessibilityLabel: 'ほんね投函画面',
@@ -96,11 +101,11 @@ export default function AuthLayout() {
         options={{
           title: '設定',
           headerTitle: 'プロフィール・設定',
-          tabBarIcon: ({ focused, color }) => (
+          tabBarIcon: ({ focused }) => (
             <Ionicons
               name={focused ? 'person' : 'person-outline'}
               size={28}
-              color={color}
+              color={focused ? TAB_ACTIVE_COLOR : TAB_INACTIVE_COLOR}
             />
           ),
           tabBarAccessibilityLabel: 'プロフィール・設定画面',
